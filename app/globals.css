@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@layer base {
+  /* =========================================
+     THEME SYSTEM — Light & Dark CSS Variables
+     ========================================= */
+  :root,
+  html[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-card: #ffffff;
+    --bg-card-hover: rgba(66, 133, 244, 0.04);
+    --bg-icon: #f1f3f4;
+    --bg-icon-hover: #e8eaed;
+    --bg-btn-primary: #121317;
+    --bg-btn-secondary: #f1f3f4;
+
+    --text-primary: #121317;
+    --text-secondary: #5f6368;
+    --text-tertiary: #9aa0a6;
+    --text-btn-primary: #ffffff;
+    --text-btn-secondary: #121317;
+    --text-accent: #4285f4;
+
+    --border-default: rgba(0, 0, 0, 0.08);
+    --border-card: rgba(0, 0, 0, 0.06);
+    --border-hover: rgba(0, 0, 0, 0.12);
+
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --shadow-card-lg: 0 8px 40px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 60px rgba(66, 133, 244, 0.15);
+
+    --vignette: rgba(66, 133, 244, 0.08);
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(66, 133, 244, 0.06) 0%, transparent 60%);
+    --gradient-section: linear-gradient(180deg, transparent, rgba(66, 133, 244, 0.02), transparent);
+
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --nav-border: rgba(0, 0, 0, 0.06);
+    --overlay-bg: rgba(255, 255, 255, 0.95);
+
+    --particle-opacity: 0.7;
+    --aurora-opacity: 0.3;
+
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #111118;
+    --bg-card: #151520;
+    --bg-card-hover: rgba(99, 160, 255, 0.06);
+    --bg-icon: rgba(255, 255, 255, 0.08);
+    --bg-icon-hover: rgba(255, 255, 255, 0.12);
+    --bg-btn-primary: #ffffff;
+    --bg-btn-secondary: rgba(255, 255, 255, 0.08);
+
+    --text-primary: #eef0f5;
+    --text-secondary: #9ca3af;
+    --text-tertiary: #6b7280;
+    --text-btn-primary: #0a0a0f;
+    --text-btn-secondary: #eef0f5;
+    --text-accent: #6ea8ff;
+
+    --border-default: rgba(255, 255, 255, 0.08);
+    --border-card: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.14);
+
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --shadow-card-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 80px rgba(99, 160, 255, 0.15);
+
+    --vignette: rgba(60, 100, 200, 0.12);
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(66, 133, 244, 0.12) 0%, transparent 60%);
+    --gradient-section: linear-gradient(180deg, transparent, rgba(99, 160, 255, 0.04), transparent);
+
+    --nav-bg: rgba(10, 10, 15, 0.85);
+    --nav-border: rgba(255, 255, 255, 0.06);
+    --overlay-bg: rgba(15, 15, 22, 0.95);
+
+    --particle-opacity: 0.5;
+    --aurora-opacity: 0.5;
+
+    color-scheme: dark;
+  }
+
+  /* =========================================
+     BASE STYLES
+     ========================================= */
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Blue vignette edges */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background:
+      radial-gradient(ellipse at 0% 0%, var(--vignette), transparent 50%),
+      radial-gradient(ellipse at 100% 0%, var(--vignette), transparent 50%),
+      radial-gradient(ellipse at 0% 100%, var(--vignette), transparent 50%),
+      radial-gradient(ellipse at 100% 100%, var(--vignette), transparent 50%);
+    transition: background 0.4s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), "Segoe UI", system-ui, sans-serif;
+    color: var(--text-primary);
+    transition: color 0.4s ease;
+  }
+}
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #121317;
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+/* =========================================
+   AURORA BACKGROUND EFFECT
+   ========================================= */
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--aurora-opacity);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(66, 133, 244, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(138, 43, 226, 0.08), transparent),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(52, 168, 83, 0.06), transparent);
+  background-size: 200% 200%;
+  animation: aurora-shift 20s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+/* =========================================
+   CARD TILT / GLOW EFFECTS
+   ========================================= */
+.card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.35s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-lg);
+  border-color: var(--border-hover);
+}
+
+.card-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--bg-card-hover),
+    transparent 40%
+  );
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-interactive:hover::before {
+  opacity: 1;
+}
+
+/* =========================================
+   SCROLL-REVEAL & UTILITY ANIMATIONS
+   ========================================= */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========================================
+   TEXT GRADIENT ANIMATION
+   ========================================= */
+.text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    var(--text-accent),
+    #a855f7,
+    #ec4899,
+    var(--text-accent)
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-text 6s ease-in-out infinite;
+}
+
+/* =========================================
+   GLOWING BORDER EFFECT
+   ========================================= */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.3),
+    rgba(138, 43, 226, 0.2),
+    rgba(52, 168, 83, 0.2),
+    rgba(66, 133, 244, 0.3)
+  );
+  background-size: 300% 300%;
+  animation: aurora-shift 8s ease-in-out infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glow-border:hover::after {
+  opacity: 1;
+}
+
+/* =========================================
+   SELECTION & SCROLLBAR
+   ========================================= */
+::selection {
+  background: rgba(66, 133, 244, 0.2);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
